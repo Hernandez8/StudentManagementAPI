@@ -10,8 +10,13 @@ namespace StudentManagement.API
             var builder = WebApplication.CreateBuilder(args);
 
             // Add services to the container.
+            builder.Services.AddControllers()
+            .AddJsonOptions(options =>
+            {
+                // Keep property names exactly as defined in C# model classes (NO camelCase)
+                options.JsonSerializerOptions.PropertyNamingPolicy = null;
+            });
 
-            builder.Services.AddControllers();
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
