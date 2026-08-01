@@ -1,4 +1,6 @@
 
+using StudentManagement.API.Services;
+
 namespace StudentManagement.API
 {
     public class Program
@@ -13,6 +15,8 @@ namespace StudentManagement.API
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
+
+            builder.Services.AddSingleton<IStudentService, StudentService>();
 
             var app = builder.Build();
 
