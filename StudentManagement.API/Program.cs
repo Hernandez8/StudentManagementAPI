@@ -9,12 +9,19 @@ namespace StudentManagement.API
         {
             var builder = WebApplication.CreateBuilder(args);
 
+
             // Add services to the container.
-            builder.Services.AddControllers()
-            .AddJsonOptions(options =>
+            builder.Services.AddControllers();
+
+            builder.Services.AddCors(options =>
             {
-                // Keep property names exactly as defined in C# model classes (NO camelCase)
-                options.JsonSerializerOptions.PropertyNamingPolicy = null;
+                options.AddPolicy("AllowAll", policy =>
+                {
+                    policy
+                        .AllowAnyOrigin()
+                        .AllowAnyMethod()
+                        .AllowAnyHeader();
+                });
             });
 
             // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
