@@ -43,7 +43,7 @@ namespace StudentManagement.API.Controllers
            
             try
             {
-                if (string.IsNullOrWhiteSpace(student.Name))
+                if (!string.IsNullOrWhiteSpace(student.Name))
                 {
                     return BadRequest("Student name is required.");
                 }
